@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vyta
+      POSTGRES_USER: vyta
+      POSTGRES_PASSWORD: vyta_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://vyta:vyta_secret@db:5432/vyta
+      JWT_SECRET: super-secret-key-change-in-production
+      CORS_ORIGIN: http://localhost:5173
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
