@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(25, 49, 73, 0.08);
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 20px rgba(5, 123, 233, 0.35),
+      0 0 60px rgba(5, 123, 233, 0.18),
+      inset 0 0 20px rgba(5, 123, 233, 0.12);
+  }
+
+  .glow-ring-active {
+    box-shadow:
+      0 0 30px rgba(5, 123, 233, 0.55),
+      0 0 80px rgba(5, 123, 233, 0.28),
+      inset 0 0 30px rgba(5, 123, 233, 0.18);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #0A3D6B 0%, #057BE9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .opacity-0 {
+    opacity: 0;
+  }
+}
+
+/* Kiosk-specific animations */
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-40vh) translateX(20px) rotate(180deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes ring-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+.kiosk-particle {
+  animation: particle-float linear infinite;
+}
+
+.kiosk-ring-rotate {
+  animation: ring-rotate 20s linear infinite;
+}
+
+.kiosk-pulse-ring {
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+/* Prevent text selection on kiosk */
+.kiosk-mode {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+}
+
+/* Smooth scroll behavior */
+.kiosk-mode * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes scan-line {
+  0%, 100% { top: 0; }
+  50% { top: calc(100% - 2px); }
+}
+
+.kiosk-scan-line {
+  animation: scan-line 2s ease-in-out infinite;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* html5-qrcode overrides */
+#kiosk-qr-reader {
+  border: none !important;
+  background: transparent !important;
+}
+
+#kiosk-qr-reader video {
+  object-fit: cover !important;
+  border-radius: 12px !important;
+}
+
+#kiosk-qr-reader img[alt="Info icon"] {
+  display: none !important;
+}
+
+#kiosk-qr-reader__dashboard_section {
+  display: none !important;
+}
+
+#kiosk-qr-reader__dashboard_section_csr button,
+#kiosk-qr-reader__dashboard_section_fsr button {
+  display: none !important;
+}
