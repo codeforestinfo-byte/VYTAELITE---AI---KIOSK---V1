@@ -1,8 +1,35 @@
 services:
   backend:
-    build: ./backend
+    build: ./backend-go
     restart: unless-stopped
     ports:
       - "8000:8000"
     env_file:
       - .env
+
+  directus:
+    image: directus/directus:12.0.2
+    restart: unless-stopped
+    ports:
+      - "8055:8055"
+    volumes:
+      - ./admin-r/uploads:/directus/uploads
+      - ./admin-r/extensions:/directus/extensions
+    environment:
+      SECRET: "753cdef09305af2f4a7fcf2d50246a2c9b4c1c034b33a2d3858c329dc50dcd88"
+      DB_CLIENT: "pg"
+      DB_CONNECTION_STRING: "postgresql://postgres.rsswpklnuehwshmrrikr:tt_GwFEe8Q2tJ7B@aws-1-ap-south-1.pooler.supabase.com:6543/postgres"
+      WEBSOCKETS_ENABLED: "true"
+      PUBLIC_URL: "http://localhost:8055/"
+      CORS_ORIGIN: "true"
+      LICENSE_KEY: ""
+      STORAGE_LOCATIONS: "r2,local"
+      STORAGE_R2_DRIVER: "s3"
+      STORAGE_R2_KEY: "ff8bbae28e2491e78f356f05ab9d73e0"
+      STORAGE_R2_SECRET: "2181722198b9b6a0be904ee7d1876a8599edffbaaf7293af0c9976f1085c525d"
+      STORAGE_R2_BUCKET: "vyta-directus-uplosdes"
+      STORAGE_R2_ENDPOINT: "https://eb29bc8f6b7a5c5635ae3027a5c91e3b.r2.cloudflarestorage.com"
+      STORAGE_R2_REGION: "auto"
+      STORAGE_R2_ROOT: ""
+      STORAGE_LOCAL_DRIVER: "local"
+      STORAGE_LOCAL_ROOT: "./uploads"

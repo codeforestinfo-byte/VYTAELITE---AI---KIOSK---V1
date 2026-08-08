@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "525227640032",
+    "project_id": "vyta-5784c",
+    "storage_bucket": "vyta-5784c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:525227640032:android:20d1ed8c6033c059c13c85",
+        "android_client_info": {
+          "package_name": "com.vyta.vyta_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHuCa_MTJeMyCG-yZhw0XL6qL_UmkfBCc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
